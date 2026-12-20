@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "schedule": ["before 6am on monday"],
+  "timezone": "America/Denver",
+  "dependencyDashboard": { "enabled": true },
+  "platformAutomerge": false,
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
+  "packageRules": [
+    {
+      "description": "Group non-major dependency updates and merge after checks pass.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest", "lockFileMaintenance"],
+      "groupName": "non-major dependencies",
+      "automerge": true
+    },
+    {
+      "description": "Require dashboard approval and human review for major updates.",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Keep kit minor and patch updates individually visible, with the same green-check merge policy.",
+      "matchDepNames": ["@cottontail/astro-kit", "cottontail/statamic-kit"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "groupName": null
+    },
+    {
+      "description": "Apply the ordinary non-major merge policy to exact-tag reusable CI workflows.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["Cottontail-Creative/ci"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on the first day of the month"]
+  },
+  "vulnerabilityAlerts": {
+    "labels": ["security"],
+    "automerge": false,
+    "schedule": []
+  }
+}
