@@ -55,7 +55,7 @@ jobs:
     uses: Cottontail-Creative/ci/.github/workflows/astro.yml@v0.1.0
 ```
 
-Statamic consumers use `statamic.yml` at the same exact tag. There is no floating `v0` reference. These examples require the corresponding releases to exist before installation.
+Statamic consumers use `statamic.yml` at the same exact tag. There is no floating `v0` reference.
 
 ## Validation and maintenance
 
