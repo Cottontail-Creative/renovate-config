@@ -63,8 +63,13 @@ Use Node 24 from `.nvmrc`:
 
 ```sh
 nvm use
-npx --yes --package renovate -- renovate-config-validator --strict --no-global default.json
+npm ci
+npm run validate
 ```
+
+The `Validate preset` workflow runs these checks on pushes to `main`, every pull request, and manual dispatch. It parses every `*.json` recursively (excluding `.git` and `node_modules`), then validates `default.json` in strict mode. Actions are pinned to commit SHAs, and the workflow has read-only contents permission.
+
+The validator is an exact `renovate` devDependency in `package.json`, with transitive dependencies recorded in `package-lock.json`. This gives Renovate's native npm manager a version to update and keeps local and CI installs consistent. This repository's `renovate.json` extends the published preset to maintain its own dependencies; tooling configuration is not part of `default.json`. No package is published (`private: true`).
 
 The explicit filename checks the shared preset; `--no-global` validates repository-level configuration, and `--strict` also rejects needed config migrations. See [Renovate's validation documentation](https://docs.renovatebot.com/config-validation/) and [configuration options](https://docs.renovatebot.com/configuration-options/).
 

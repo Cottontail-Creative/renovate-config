@@ -1,0 +1,11 @@
+{
+  "name": "cottontail-renovate-config",
+  "private": true,
+  "scripts": {
+    "validate": "npm run validate:json && renovate-config-validator --strict --no-global default.json",
+    "validate:json": "node scripts/validate-json.mjs"
+  },
+  "devDependencies": {
+    "renovate": "45.44.5"
+  }
+}
